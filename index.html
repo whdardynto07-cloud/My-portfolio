@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Wahid Ardiyanto - Landing Page Specialist & Copywriter Professional</title>
+    <meta name="description" content="Spesialis landing page dan copywriter profesional. Berpengalaman dalam menulis product description yang menjual, artikel SEO-friendly, dan mengelola komunikasi pelanggan.">
+    <meta name="keywords" content="landing page, copywriter, product description, content writing, SEO writing, chat assistant">
+    <meta name="author" content="Wahid Ardiyanto">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Wahid Ardiyanto - Landing Page Specialist & Copywriter">
+    <meta property="og:description" content="Spesialis landing page dan copywriter profesional yang mengubah kata-kata menjadi konversi.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/667eea/ffffff?text=Portfolio">
+    <meta property="og:url" content="https://yourwebsite.com">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Wahid Ardiyanto - Landing Page Specialist">
+    <meta name="twitter:description" content="Copywriter profesional yang mengubah visitor menjadi customer.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s ease;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        header.scrolled .logo {
+            color: #667eea;
+            animation: logoPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        header.scrolled .nav-links a {
+            color: #333;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+            position: relative;
+            background: linear-gradient(rgba(102, 126, 234, 0.85), rgba(118, 75, 162, 0.85)), 
+                        url('https://cdn.pixabay.com/photo/2017/08/10/08/47/laptop-2620118_1280.jpg') center/cover no-repeat;
+        }
+
+        /* Khusus untuk desktop */
+        @media (min-width: 769px) {
+            .hero {
+                background-attachment: fixed;
+            }
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease, heroGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroGlow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #333;
+            position: relative;
+            animation: titleSlideIn 1s ease;
+        }
+
+        @keyframes titleSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+            animation: lineExpand 1.5s ease;
+        }
+
+        @keyframes lineExpand {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80px;
+            }
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #666;
+            animation: fadeInLeft 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .skill-item:nth-child(1) { animation-delay: 0.1s; }
+        .skill-item:nth-child(2) { animation-delay: 0.2s; }
+        .skill-item:nth-child(3) { animation-delay: 0.3s; }
+        .skill-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .skill-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 100px 0;
+            background: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projects::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            top: -150px;
+            left: -150px;
+            opacity: 0.05;
+            animation: floatBubble 6s ease-in-out infinite;
+        }
+
+        .projects::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            border-radius: 50%;
+            bottom: -125px;
+            right: -125px;
+            opacity: 0.05;
+            animation: floatBubble 8s ease-in-out infinite reverse;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            transition: transform 0.4s ease;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .project-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+
+        .project-link::after {
+            content: ' →';
+        }
+
+        /* Badge for special projects */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #ffd700;
+            color: #333;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            opacity: 0.1;
+            animation: floatBubble 6s ease-in-out infinite;
+        }
+
+        .contact::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            opacity: 0.1;
+            animation: floatBubble 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBubble {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(20px, 20px) scale(1.1);
+            }
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            animation: slideInContact 0.6s ease both, pulseSoft 2s ease-in-out infinite;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.1s, 0s; }
+        .contact-item:nth-child(2) { animation-delay: 0.2s, 0.3s; }
+        .contact-item:nth-child(3) { animation-delay: 0.3s, 0.6s; }
+        .contact-item:nth-child(4) { animation-delay: 0.4s, 0.9s; }
+
+        @keyframes slideInContact {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulseSoft {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .contact-item:hover::before {
+            left: 100%;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+            animation: slideInContact 0.6s ease both;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px 0;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 100vh;
+                background-position: center center;
+                background-size: cover;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            /* Simplify animations on mobile for better performance */
+            .project-card:hover {
+                transform: translateY(-10px);
+            }
+
+            .projects::before,
+            .projects::after,
+            .contact::before,
+            .contact::after {
+                display: none;
+            }
+        }
+
+        /* Loading optimization */
+        img {
+            loading: lazy;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">Portfolio WA</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#projects">Proyek</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Halo, Saya Wahid Ardiyanto</h1>
+            <p>Landing Page Specialist | Copywriter | Product Description Expert</p>
+            <a href="#projects" class="cta-button">Lihat Karya Saya</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Saya adalah seorang spesialis landing page dan copywriter profesional yang berfokus pada konversi dan engagement. Dengan pengalaman dalam menulis product description yang menjual dan mengelola komunikasi pelanggan, saya siap membantu bisnis Anda berkembang.</p>
+                    <p style="margin-top: 20px;">Saya percaya bahwa kata-kata yang tepat dapat mengubah visitor menjadi customer. Setiap landing page, deskripsi produk, dan respons chat yang saya buat dirancang untuk menghasilkan action dan membangun kepercayaan.</p>
+                </div>
+                <div class="skills">
+                    <div class="skill-item">
+                        <h3>Landing Page</h3>
+                        <p>High-Converting Pages</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Copywriting</h3>
+                        <p>Sales Copy & Content</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Product Description</h3>
+                        <p>SEO-Optimized Writing</p>
+                    </div>
+                    <div class="skill-item">
+                        <h3>Chat Assistant</h3>
+                        <p>Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Portfolio Saya</h2>
+            <div class="project-grid">
+                <!-- Product Description Example -->
+                <div class="project-card">
+                    <div class="project-image">🎁</div>
+                    <div class="project-content">
+                        <span class="badge">⭐ Featured</span>
+                        <h3>Product Description - Pop Mart Crybaby</h3>
+                        <p>Crybaby dari Pop Mart hadir buat kamu yang suka detail, kualitas, dan karakter yang punya cerita. Setiap figur bukan cuma koleksi, tapi mood booster kecil yang bikin hari lebih hidup. Siap jatuh cinta sama seri terbarunya? 💖</p>
+                        <a href="https://vt.tiktok.com/ZSfnyqB8F/" target="_blank" class="project-link">Lihat di TikTok</a>
+                    </div>
+                </div>
+
+                <!-- Article Examples -->
+                <div class="project-card">
+                    <div class="project-image">📄</div>
+                    <div class="project-content">
+                        <h3>Artikel Pertanian Kopi</h3>
+                        <p>Panduan lengkap budidaya kopi Arabika dan Robusta, dari pembibitan hingga pascapanen untuk petani kopi profesional dan pemula.</p>
+                        <a href="https://jobnight.blogspot.com/2024/03/jacquanna.html" target="_blank" class="project-link">Lihat Artikel</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">💪</div>
+                    <div class="project-content">
+                        <h3>Artikel Tips Kesehatan</h3>
+                        <p>Panduan praktis menjaga kesehatan dengan pola makan seimbang, olahraga rutin, dan istirahat cukup untuk hidup lebih berkualitas.</p>
+                        <a href="https://jobnight.blogspot.com/2024/03/dezmine.html" target="_blank" class="project-link">Lihat Artikel</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">✍️</div>
+                    <div class="project-content">
+                        <h3>Portfolio Content Writing</h3>
+                        <p>Koleksi artikel informatif tentang kesehatan, pertanian, peternakan dengan rata-rata 800-1000 kata yang SEO-friendly.</p>
+                        <a href="https://jobnight.blogspot.com/2024/03/lexiired.html" target="_blank" class="project-link">Lihat Portfolio</a>
+                    </div>
+                </div>
+
+                <!-- Sales Landing Page -->
+                <div class="project-card">
+                    <div class="project-image">🎯</div>
+                    <div class="project-content">
+                        <h3>Sales Landing Page</h3>
+                        <p>Halaman penjualan dengan copywriting yang menarik perhatian dan mengkonversi pengunjung menjadi pembeli loyal.</p>
+                        <a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/whdardynto07-cloud/bea559e2d33070e350c67a3de77ede15/raw/42bd153befd941e1469ff553927bff995853c965/index.html" target="_blank" class="project-link">Lihat Landing Page 1</a>
+                        <br><br>
+                        <a href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/whdardynto07-cloud/bea559e2d33070e350c67a3de77ede15/raw/522b35d904d1415ec13867c17040e5ac56411e84/index.html" target="_blank" class="project-link">Lihat Landing Page 2</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">📝</div>
+                    <div class="project-content">
+                        <h3>Content Writing</h3>
+                        <p>Artikel blog dan konten website yang engaging, informatif, dan meningkatkan brand awareness secara efektif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Mari Bekerja Sama</h2>
+            <div class="contact-content">
+                <p style="font-size: 18px; color: #666; margin-bottom: 20px;">Punya proyek menarik? Atau ingin sekadar berdiskusi? Saya senang mendengar dari Anda!</p>
+                <div class="contact-info">
+                    <a href="https://wa.me/6281219441387" target="_blank" class="contact-item" aria-label="WhatsApp Wahid Ardiyanto">
+                        📱 WhatsApp
+                    </a>
+                    <a href="mailto:whdardynto07@gmail.com" class="contact-item" aria-label="Email Wahid Ardiyanto">
+                        📧 Email
+                    </a>
+                    <a href="https://instagram.com/whdardynto_" target="_blank" class="contact-item" aria-label="Instagram Wahid Ardiyanto">
+                        📸 Instagram
+                    </a>
+                    <a href="https://www.facebook.com/whdardynto05/" target="_blank" class="contact-item" aria-label="Facebook Wahid Ardiyanto">
+                        👤 Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Wahid Ardiyanto. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.project-card, .skill-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Trigger animations for project cards
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
